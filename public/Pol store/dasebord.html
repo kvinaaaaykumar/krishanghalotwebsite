@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            display: flex;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            width: 200px;
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin: 20px 0;
+        }
+
+        .sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        table th {
+            background-color: #f2f2f2;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .category {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .category.active {
+            background-color: #007bff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Dashboard</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#users">Users</a></li>
+            <li><a href="#settings">Settings</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <div id="home" class="content-section active">
+            <h1>Home</h1>
+            <div class="categories">
+                <div class="category active" data-category="all">All</div>
+                <a href="adhar.html"><div class="category" data-category="category1">aadhar</div></a>
+                <a href="adhar.html"><div class="category" data-category="category2">Category 2</div></a>
+                <a href="adhar.html"><div class="category" data-category="category3">Category 3</div></a>
+            </div>
+            <p>Welcome to the admin dashboard.</p>
+        </div>
+        <div id="users" class="content-section">
+            <h1>Users</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- User data will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+        <div id="settings" class="content-section">
+            <h1>Settings</h1>
+            <p>Settings section.</p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sections = document.querySelectorAll('.content-section');
+            const navLinks = document.querySelectorAll('.sidebar ul li a');
+            const categories = document.querySelectorAll('.category');
+
+            function showSection(id) {
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === id) {
+                        section.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showSection(targetId);
+                });
+            });
+
+            categories.forEach(category => {
+                category.addEventListener('click', function () {
+                    categories.forEach(cat => cat.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Show the home section by default
+            showSection('home');
+
+            // Fetch and display user data
+            function loadUserData() {
+                const users = [
+                    { id: 1, name: "John Doe", email: "john@example.com" },
+                    { id: 2, name: "Jane Smith", email: "jane@example.com" }
+                ];
+
+                const tbody = document.querySelector('#users tbody');
+                users.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+
+            loadUserData();
+        });
+    </script>
+</body>
+</html>
